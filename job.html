@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobConnect - Find Your Dream Job</title>
+    <link rel="stylesheet" href="job.css">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <h2 class="logo">Job<span>Connect</span></h2>
+
+        <ul id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#jobs">Find Jobs</a></li>
+            <li><a href="#categories">Categories</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>Find Your <span>Dream Job</span> Today</h1>
+        <p>
+            Discover thousands of opportunities.
+            Connect with employers and build your future.
+        </p>
+
+        <div class="search-box">
+            <input type="text" id="searchInput"
+                   placeholder="Job title or keyword...">
+
+            <select id="categoryFilter">
+                <option value="">All Categories</option>
+                <option value="Technology">Technology</option>
+                <option value="Business">Business</option>
+                <option value="Education">Education</option>
+                <option value="Healthcare">Healthcare</option>
+                <option value="Marketing">Marketing</option>
+            </select>
+
+            <button onclick="searchJobs()">Search Jobs</button>
+        </div>
+    </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section" id="categories">
+    <div class="section-title">
+        <h2>Explore Job Categories</h2>
+        <p>Find opportunities in your preferred field.</p>
+    </div>
+
+    <div class="categories">
+        <div class="category-card" onclick="filterCategory('Technology')">
+            <span>💻</span>
+            <h3>Technology</h3>
+            <p>Software, IT and Web Development</p>
+        </div>
+
+        <div class="category-card" onclick="filterCategory('Business')">
+            <span>📊</span>
+            <h3>Business</h3>
+            <p>Management and Administration</p>
+        </div>
+
+        <div class="category-card" onclick="filterCategory('Education')">
+            <span>📚</span>
+            <h3>Education</h3>
+            <p>Teaching and Training</p>
+        </div>
+
+        <div class="category-card" onclick="filterCategory('Healthcare')">
+            <span>🏥</span>
+            <h3>Healthcare</h3>
+            <p>Medical and Healthcare Services</p>
+        </div>
+
+        <div class="category-card" onclick="filterCategory('Marketing')">
+            <span>📢</span>
+            <h3>Marketing</h3>
+            <p>Advertising and Digital Marketing</p>
+        </div>
+    </div>
+</section>
+
+<!-- JOBS -->
+<section class="section jobs-section" id="jobs">
+    <div class="section-title">
+        <h2>Latest Job Opportunities</h2>
+        <p>Explore some available opportunities.</p>
+    </div>
+
+    <div id="jobList" class="job-container"></div>
+
+    <p id="noJobs" class="no-jobs" hidden>
+        No jobs found. Try another search.
+    </p>
+</section>
+
+<!-- ABOUT -->
+<section class="section about" id="about">
+    <div class="section-title">
+        <h2>About JobConnect</h2>
+    </div>
+
+    <div class="about-content">
+        <h3>Connecting People With Opportunities</h3>
+        <p>
+            JobConnect is a job discovery platform designed to help
+            job seekers find employment opportunities and connect
+            with potential employers.
+        </p>
+
+        <p>
+            Our goal is to make job searching easier, faster
+            and more accessible to everyone.
+        </p>
+    </div>
+</section>
+
+<!-- EMPLOYERS -->
+<section class="employer-section">
+    <h2>Are You an Employer?</h2>
+    <p>Find talented people to grow your business.</p>
+    <a href="#contact" class="btn">Contact Us</a>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+    <div class="section-title">
+        <h2>Contact Us</h2>
+        <p>Have questions? Send us a message.</p>
+    </div>
+
+    <form id="contactForm">
+        <input type="text" id="contactName"
+               placeholder="Your Name" required>
+
+        <input type="email" id="contactEmail"
+               placeholder="Your Email" required>
+
+        <textarea id="contactMessage"
+                  placeholder="Your Message" required></textarea>
+
+        <button type="submit">Send Message</button>
+
+        <p id="contactResponse"></p>
+    </form>
+</section>
+
+<!-- APPLICATION MODAL -->
+<div id="applyModal" class="modal">
+    <div class="modal-content">
+        <button class="close-btn" onclick="closeModal()">×</button>
+
+        <h2>Apply for Job</h2>
+        <p id="selectedJob"></p>
+
+        <form id="applicationForm">
+            <input type="text" id="applicantName"
+                   placeholder="Full Name" required>
+
+            <input type="email" id="applicantEmail"
+                   placeholder="Email Address" required>
+
+            <textarea id="coverLetter"
+                      placeholder="Why are you suitable for this job?"
+                      required></textarea>
+
+            <button type="submit">Submit Application</button>
+        </form>
+
+        <p id="applicationResponse"></p>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <h2>JobConnect</h2>
+    <p>Find Opportunities. Build Your Future.</p>
+    <p>© 2026 JobConnect. All Rights Reserved.|| Phillcode</p>
+</footer>
+
+<script src="job.js"></script>
+
+</body>
+</html>
